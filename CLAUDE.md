@@ -62,6 +62,7 @@ Out of scope: hosting or deploying Mealie itself, any web UI or non-MCP transpor
 ├── .python-version
 ├── .env.example
 ├── .gitignore
+├── .gitlint
 ├── .pre-commit-config.yaml
 ├── .claude/
 │   ├── rules/            # path-scoped implementation rubrics
@@ -161,9 +162,9 @@ Never commit `.env` or any file that contains real tokens, hostnames, IPs, or us
 
 ## Branches, commits, and PRs
 
-Never commit to `main`. Create a branch named `<type>/<scope>-<slug>` where `<type>` and `<scope>` match the conventional commit and `<slug>` is a short summary. Use conventional commits with lower-case subjects. Keep the subject within 72 characters and wrap the body at 72. When you amend or rebuild, write the message as if it were the first commit. Commit in small steps and keep generated artifacts isolated in their own commit.
+Never commit to `main`. Create a branch named `<scope>/<slug>` where `<scope>` matches the commit scope and `<slug>` is a short summary. The commit subject is `scope: description`: the scope names the component in lower-case letters, digits and hyphens, the description is imperative and lower-case, with no trailing period and at most 72 characters in total. Wrap the body at 72. A breaking change is stated in the body and the changelog, not marked in the subject. When you amend or rebuild, write the message as if it were the first commit. Commit in small steps and keep generated artifacts isolated in their own commit.
 
-Push as soon as the merge-gate checks are green. The PR title is the conventional commit subject for the headline change. The PR body must contain, in order: a link to the task file by slug if one exists; a "Tools added" or "Changes" bullet list with name and one line each; a "How tested" block with the tail of `pytest` and `pytest -m live` output; and a "Risks" block, even if it says "none". The body contract binds when the PR is marked ready for review.
+Push as soon as the merge-gate checks are green. The PR title is the commit subject for the headline change. The PR body must contain, in order: a link to the task file by slug if one exists; a "Tools added" or "Changes" bullet list with name and one line each; a "How tested" block with the tail of `pytest` and `pytest -m live` output; and a "Risks" block, even if it says "none". The body contract binds when the PR is marked ready for review.
 
 (interactive) You have already run the merge gate locally, so open the PR against `main` ready for review with that body. CI re-runs the same checks as a backstop; do not wait on it to mark the PR ready.
 
