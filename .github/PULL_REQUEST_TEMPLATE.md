@@ -1,6 +1,6 @@
 <!--
-  Title follows Conventional Commits, lower-case subject, for example:
-  feat(recipes): add bulk tag action
+  Title is the subject of the headline commit, `scope: description`, for example:
+  recipes: add bulk tag action
 
   Delete any section that does not apply, unless it is marked required.
   Do not paste real tokens, hostnames, or full request URLs.

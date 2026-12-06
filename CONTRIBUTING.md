@@ -50,12 +50,16 @@ cover.
 
 ## Branches and commits
 
-Do not commit to `main`. Work on a branch named `<type>/<scope>-<slug>`, where
-`<type>` and `<scope>` match the conventional commit for the change.
+Do not commit to `main`. Work on a branch named `<scope>/<slug>`, where
+`<scope>` matches the commit scope, or `<username>/<context>`.
 
-Use [Conventional Commits](https://www.conventionalcommits.org/) with lower-case
-subjects, for example `feat(recipes): add bulk tag action`. A commit message
-states what the change leaves behind.
+The commit subject is `scope: description`, for example
+`recipes: add bulk tag action`. The scope names the component in lower-case
+letters, digits and hyphens. The description
+is imperative and lower-case, with no trailing period and at most 72 characters
+in total. A breaking change is stated in the body and the changelog, not marked
+in the subject. A commit message states what the change leaves behind. The
+`commit-msg` hook from `pre-commit` checks the commit message with gitlint.
 
 ## Opening issues and pull requests
 

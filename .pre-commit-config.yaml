@@ -33,8 +33,7 @@ repos:
         additional_dependencies:
           - fastmcp>=3.4.4
 
-  - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.16.5
+  - repo: https://github.com/jorisroovers/gitlint
+    rev: v0.19.1
     hooks:
-      - id: commitizen
-        stages: [commit-msg]
+      - id: gitlint

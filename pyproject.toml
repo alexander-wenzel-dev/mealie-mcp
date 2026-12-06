@@ -151,6 +151,3 @@ exclude_also = [
     "if __name__ == .__main__.:",
     "raise NotImplementedError",
 ]
-
-[tool.commitizen]
-name = "cz_conventional_commits"
