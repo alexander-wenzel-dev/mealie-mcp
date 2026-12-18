@@ -488,6 +488,11 @@ def register(mcp: FastMCP, get_client: ClientProvider) -> None:
         missing items. Use this for "what can I make from what I have" rather
         than browsing the full recipe list.
 
+        With no ``foods``, no ``tools`` and ``include_foods_on_hand`` true,
+        Mealie takes the household's On Hand foods as the foods supplied. Only
+        recipes with at least one On Hand food are returned, and none when the
+        household has no On Hand foods.
+
         Args:
             foods: Optional list of food ids (UUIDs) on hand. Foods have no
                 slug, so this takes the food id.
@@ -497,10 +502,10 @@ def register(mcp: FastMCP, get_client: ClientProvider) -> None:
                 require and still be suggested. Defaults to 5.
             max_missing_tools: Largest number of unmatched tools a recipe may
                 require and still be suggested. Defaults to 5.
-            include_foods_on_hand: Include the supplied foods when scoring.
-                Defaults to True.
-            include_tools_on_hand: Include the supplied tools when scoring.
-                Defaults to True.
+            include_foods_on_hand: Count the household's On Hand foods as
+                available, in addition to ``foods``. Defaults to True.
+            include_tools_on_hand: Count the household's On Hand tools as
+                available, in addition to ``tools``. Defaults to True.
             order_by: Optional column name to sort on.
             order_direction: ``"asc"`` or ``"desc"``.
 
