@@ -36,10 +36,11 @@ Once registered, you ask in plain language and the assistant picks the matching 
 - Python 3.14
 - [uv](https://docs.astral.sh/uv/)
 - A reachable Mealie instance and a Mealie API token
-- Mealie v3.31.0 or newer. The client is generated from the v3.31.0 OpenAPI
-  spec, and the tools describe the v3.31.0 behaviour: recipe times are
-  durations in seconds, tags, categories and tools resolve by id or name, and
-  bulk recipe actions check every slug first.
+- Mealie v3.33.0 or newer. The client is generated from the v3.33.0 OpenAPI
+  spec, and the tools describe the v3.33.0 behaviour: recipe times are
+  durations in seconds, tags, categories and tools resolve by id or name, bulk
+  recipe actions check every slug first, and a recipe suggestion without foods
+  and tools uses the household's On Hand foods.
 
 ## Install
 

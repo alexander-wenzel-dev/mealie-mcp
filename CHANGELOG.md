@@ -6,6 +6,14 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** the supported Mealie floor is v3.33.0, raised from v3.31.0.
+  From this version `mealie_suggest_recipes` without `foods` and `tools`
+  returns only recipes with an On Hand food of the household, and
+  `mealie_get_tag` lists the tag's recipes.
+- The pinned Mealie OpenAPI spec moved from v3.31.0 to v3.33.0.
+
 ## [0.6.0] - 2026-11-22
 
 ### Added
