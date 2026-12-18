@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from io import BytesIO
 from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from .. import types
+from ..types import File
 
 T = TypeVar("T", bound="BodyUploadRecipeAssetApiRecipesSlugAssetsPost")
 
@@ -18,13 +20,13 @@ class BodyUploadRecipeAssetApiRecipesSlugAssetsPost:
         name (str):
         icon (str):
         extension (str):
-        file (str):
+        file (File):
     """
 
     name: str
     icon: str
     extension: str
-    file: str
+    file: File
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,7 +36,7 @@ class BodyUploadRecipeAssetApiRecipesSlugAssetsPost:
 
         extension = self.extension
 
-        file = self.file
+        file = self.file.to_tuple()
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -58,7 +60,7 @@ class BodyUploadRecipeAssetApiRecipesSlugAssetsPost:
 
         files.append(("extension", (None, str(self.extension).encode(), "text/plain")))
 
-        files.append(("file", (None, str(self.file).encode(), "text/plain")))
+        files.append(("file", self.file.to_tuple()))
 
         for prop_name, prop in self.additional_properties.items():
             files.append((prop_name, (None, str(prop).encode(), "text/plain")))
@@ -74,7 +76,7 @@ class BodyUploadRecipeAssetApiRecipesSlugAssetsPost:
 
         extension = d.pop("extension")
 
-        file = d.pop("file")
+        file = File(payload=BytesIO(d.pop("file")))
 
         body_upload_recipe_asset_api_recipes_slug_assets_post = cls(
             name=name,

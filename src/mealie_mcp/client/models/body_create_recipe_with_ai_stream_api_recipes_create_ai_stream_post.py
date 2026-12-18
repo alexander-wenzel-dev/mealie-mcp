@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from io import BytesIO
 from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from .. import types
-from ..types import UNSET, Unset
+from ..types import UNSET, File, FileTypes, Unset
 
 T = TypeVar("T", bound="BodyCreateRecipeWithAiStreamApiRecipesCreateAiStreamPost")
 
@@ -20,14 +21,16 @@ class BodyCreateRecipeWithAiStreamApiRecipesCreateAiStreamPost:
         url (None | str | Unset):
         translate_language (None | str | Unset):
         create_new_organizers (bool | Unset):  Default: False.
-        images (list[str] | Unset):
+        images (list[File] | Unset):
+        documents (list[File] | Unset):
     """
 
     content: str | Unset | None = UNSET
     url: str | Unset | None = UNSET
     translate_language: str | Unset | None = UNSET
     create_new_organizers: bool | Unset = False
-    images: list[str] | Unset = UNSET
+    images: list[File] | Unset = UNSET
+    documents: list[File] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,9 +54,21 @@ class BodyCreateRecipeWithAiStreamApiRecipesCreateAiStreamPost:
 
         create_new_organizers = self.create_new_organizers
 
-        images: list[str] | Unset = UNSET
+        images: list[FileTypes] | Unset = UNSET
         if not isinstance(self.images, Unset):
-            images = self.images
+            images = []
+            for images_item_data in self.images:
+                images_item = images_item_data.to_tuple()
+
+                images.append(images_item)
+
+        documents: list[FileTypes] | Unset = UNSET
+        if not isinstance(self.documents, Unset):
+            documents = []
+            for documents_item_data in self.documents:
+                documents_item = documents_item_data.to_tuple()
+
+                documents.append(documents_item)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -68,6 +83,8 @@ class BodyCreateRecipeWithAiStreamApiRecipesCreateAiStreamPost:
             field_dict["createNewOrganizers"] = create_new_organizers
         if images is not UNSET:
             field_dict["images"] = images
+        if documents is not UNSET:
+            field_dict["documents"] = documents
 
         return field_dict
 
@@ -112,7 +129,11 @@ class BodyCreateRecipeWithAiStreamApiRecipesCreateAiStreamPost:
 
         if not isinstance(self.images, Unset):
             for images_item_element in self.images:
-                files.append(("images", (None, str(images_item_element).encode(), "text/plain")))
+                files.append(("images", images_item_element.to_tuple()))
+
+        if not isinstance(self.documents, Unset):
+            for documents_item_element in self.documents:
+                files.append(("documents", documents_item_element.to_tuple()))
 
         for prop_name, prop in self.additional_properties.items():
             files.append((prop_name, (None, str(prop).encode(), "text/plain")))
@@ -152,7 +173,23 @@ class BodyCreateRecipeWithAiStreamApiRecipesCreateAiStreamPost:
 
         create_new_organizers = d.pop("createNewOrganizers", UNSET)
 
-        images = cast(list[str], d.pop("images", UNSET))
+        _images = d.pop("images", UNSET)
+        images: list[File] | Unset = UNSET
+        if _images is not UNSET:
+            images = []
+            for images_item_data in _images:
+                images_item = File(payload=BytesIO(images_item_data))
+
+                images.append(images_item)
+
+        _documents = d.pop("documents", UNSET)
+        documents: list[File] | Unset = UNSET
+        if _documents is not UNSET:
+            documents = []
+            for documents_item_data in _documents:
+                documents_item = File(payload=BytesIO(documents_item_data))
+
+                documents.append(documents_item)
 
         body_create_recipe_with_ai_stream_api_recipes_create_ai_stream_post = cls(
             content=content,
@@ -160,6 +197,7 @@ class BodyCreateRecipeWithAiStreamApiRecipesCreateAiStreamPost:
             translate_language=translate_language,
             create_new_organizers=create_new_organizers,
             images=images,
+            documents=documents,
         )
 
         body_create_recipe_with_ai_stream_api_recipes_create_ai_stream_post.additional_properties = d

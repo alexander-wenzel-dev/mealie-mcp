@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from io import BytesIO
 from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
@@ -8,7 +9,7 @@ from attrs import field as _attrs_field
 
 from .. import types
 from ..models.supported_migrations import SupportedMigrations
-from ..types import UNSET, Unset
+from ..types import UNSET, File, Unset
 
 T = TypeVar("T", bound="BodyStartDataMigrationApiGroupsMigrationsPost")
 
@@ -18,19 +19,19 @@ class BodyStartDataMigrationApiGroupsMigrationsPost:
     """
     Attributes:
         migration_type (SupportedMigrations):
-        archive (str):
+        archive (File):
         add_migration_tag (bool | Unset):  Default: False.
     """
 
     migration_type: SupportedMigrations
-    archive: str
+    archive: File
     add_migration_tag: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         migration_type = self.migration_type.value
 
-        archive = self.archive
+        archive = self.archive.to_tuple()
 
         add_migration_tag = self.add_migration_tag
 
@@ -54,7 +55,7 @@ class BodyStartDataMigrationApiGroupsMigrationsPost:
             ("migration_type", (None, str(self.migration_type.value).encode(), "text/plain"))
         )
 
-        files.append(("archive", (None, str(self.archive).encode(), "text/plain")))
+        files.append(("archive", self.archive.to_tuple()))
 
         if not isinstance(self.add_migration_tag, Unset):
             files.append(
@@ -71,7 +72,7 @@ class BodyStartDataMigrationApiGroupsMigrationsPost:
         d = dict(src_dict)
         migration_type = SupportedMigrations(d.pop("migration_type"))
 
-        archive = d.pop("archive")
+        archive = File(payload=BytesIO(d.pop("archive")))
 
         add_migration_tag = d.pop("add_migration_tag", UNSET)
 

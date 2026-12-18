@@ -32,6 +32,7 @@ class PlanEntryOut:
         group_id (UUID):
         user_id (UUID):
         household_id (UUID):
+        position (int):  Default: 0.
         recipe (None | RecipeSummary):
         updated_at (datetime.datetime | None):
     """
@@ -49,6 +50,7 @@ class PlanEntryOut:
     title: str = ""
     text: str = ""
     recipe_scale: float = 1.0
+    position: int = 0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -84,6 +86,8 @@ class PlanEntryOut:
 
         household_id = str(self.household_id)
 
+        position = self.position
+
         recipe: dict[str, Any] | None
         if isinstance(self.recipe, RecipeSummary):
             recipe = self.recipe.to_dict()
@@ -111,6 +115,7 @@ class PlanEntryOut:
                 "groupId": group_id,
                 "userId": user_id,
                 "householdId": household_id,
+                "position": position,
                 "recipe": recipe,
                 "updatedAt": updated_at,
             }
@@ -171,6 +176,8 @@ class PlanEntryOut:
 
         household_id = UUID(d.pop("householdId"))
 
+        position = d.pop("position")
+
         def _parse_recipe(data: object) -> RecipeSummary | None:
             if data is None:
                 return data
@@ -213,6 +220,7 @@ class PlanEntryOut:
             group_id=group_id,
             user_id=user_id,
             household_id=household_id,
+            position=position,
             recipe=recipe,
             updated_at=updated_at,
         )

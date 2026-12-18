@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from io import BytesIO
 from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from .. import types
+from ..types import File
 
 T = TypeVar("T", bound="BodyUpdateUserImageApiUsersIdImagePost")
 
@@ -15,14 +17,14 @@ T = TypeVar("T", bound="BodyUpdateUserImageApiUsersIdImagePost")
 class BodyUpdateUserImageApiUsersIdImagePost:
     """
     Attributes:
-        profile (str):
+        profile (File):
     """
 
-    profile: str
+    profile: File
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        profile = self.profile
+        profile = self.profile.to_tuple()
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -37,7 +39,7 @@ class BodyUpdateUserImageApiUsersIdImagePost:
     def to_multipart(self) -> types.RequestFiles:
         files: types.RequestFiles = []
 
-        files.append(("profile", (None, str(self.profile).encode(), "text/plain")))
+        files.append(("profile", self.profile.to_tuple()))
 
         for prop_name, prop in self.additional_properties.items():
             files.append((prop_name, (None, str(prop).encode(), "text/plain")))
@@ -47,7 +49,7 @@ class BodyUpdateUserImageApiUsersIdImagePost:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        profile = d.pop("profile")
+        profile = File(payload=BytesIO(d.pop("profile")))
 
         body_update_user_image_api_users_id_image_post = cls(
             profile=profile,

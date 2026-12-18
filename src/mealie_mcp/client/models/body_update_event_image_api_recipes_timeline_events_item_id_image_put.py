@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from io import BytesIO
 from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from .. import types
+from ..types import File
 
 T = TypeVar("T", bound="BodyUpdateEventImageApiRecipesTimelineEventsItemIdImagePut")
 
@@ -15,16 +17,16 @@ T = TypeVar("T", bound="BodyUpdateEventImageApiRecipesTimelineEventsItemIdImageP
 class BodyUpdateEventImageApiRecipesTimelineEventsItemIdImagePut:
     """
     Attributes:
-        image (str):
+        image (File):
         extension (str):
     """
 
-    image: str
+    image: File
     extension: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        image = self.image
+        image = self.image.to_tuple()
 
         extension = self.extension
 
@@ -42,7 +44,7 @@ class BodyUpdateEventImageApiRecipesTimelineEventsItemIdImagePut:
     def to_multipart(self) -> types.RequestFiles:
         files: types.RequestFiles = []
 
-        files.append(("image", (None, str(self.image).encode(), "text/plain")))
+        files.append(("image", self.image.to_tuple()))
 
         files.append(("extension", (None, str(self.extension).encode(), "text/plain")))
 
@@ -54,7 +56,7 @@ class BodyUpdateEventImageApiRecipesTimelineEventsItemIdImagePut:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        image = d.pop("image")
+        image = File(payload=BytesIO(d.pop("image")))
 
         extension = d.pop("extension")
 
