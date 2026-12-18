@@ -6,6 +6,8 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-18
+
 ### Changed
 
 - **Breaking:** the supported Mealie floor is v3.33.0, raised from v3.31.0.
@@ -13,6 +15,11 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   returns only recipes with an On Hand food of the household, and
   `mealie_get_tag` lists the tag's recipes.
 - The pinned Mealie OpenAPI spec moved from v3.31.0 to v3.33.0.
+
+### Security
+
+- The lock file pins filelock to 4.3.3, a release without known
+  vulnerabilities. It is a dev-only dependency.
 
 ## [0.6.0] - 2026-11-22
 
@@ -259,7 +266,8 @@ First public release.
 - The HTTP transport refuses to start without a bearer token, and helpers redact
   the `Authorization` header so tokens never reach logs.
 
-[Unreleased]: https://github.com/alexander-wenzel-dev/mealie-mcp/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/alexander-wenzel-dev/mealie-mcp/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/alexander-wenzel-dev/mealie-mcp/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/alexander-wenzel-dev/mealie-mcp/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/alexander-wenzel-dev/mealie-mcp/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/alexander-wenzel-dev/mealie-mcp/compare/v0.3.1...v0.4.0
