@@ -186,14 +186,12 @@ def register(mcp: FastMCP, get_client: ClientProvider) -> None:
     def _get_tag(item_id: str) -> dict[str, Any]:
         """Fetch a single tag from Mealie by id.
 
-        The ``recipes`` list is always empty here, even when the tag is in use.
-        Use ``mealie_get_tag_by_slug`` to see the recipes carrying the tag.
-
         Args:
             item_id: UUID of the tag.
 
         Returns:
-            The tag payload as a JSON-compatible dict, with an empty ``recipes``.
+            The tag payload as a JSON-compatible dict, with ``recipes`` listing
+            the recipes that carry the tag.
         """
         return get_tag(get_client(), item_id=item_id)
 
