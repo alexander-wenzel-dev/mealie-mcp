@@ -873,6 +873,43 @@ def test_suggest_recipes_honours_max_missing_foods(
 
 
 @pytest.mark.live
+def test_suggest_recipes_without_foods_uses_on_hand_foods(
+    mealie_client: AuthenticatedClient, sentinel_name: str
+) -> None:
+    food = recipes_foods.create_food(mealie_client, name=f"{sentinel_name}-food")
+    slug = recipe_crud.create_recipe(mealie_client, name=f"{sentinel_name}-recipe")["slug"]
+    try:
+        recipe_crud.update_recipe(
+            mealie_client,
+            slug_or_id=slug,
+            recipe_ingredient=[
+                {"note": food["name"], "food": {"id": food["id"], "name": food["name"]}}
+            ],
+        )
+        # The fresh food is not On Hand, so the On Hand selection leaves the recipe out.
+        on_hand = recipe_crud.suggest_recipes(
+            mealie_client, order_by="created_at", order_direction="desc", limit=100
+        )
+        assert all(item["recipe"]["slug"] != slug for item in on_hand["items"])
+
+        # Without the On Hand foods there is no food selection, so the recipe is listed.
+        # Newest first keeps the sentinel inside the limit on a populated instance.
+        unfiltered = recipe_crud.suggest_recipes(
+            mealie_client,
+            include_foods_on_hand=False,
+            order_by="created_at",
+            order_direction="desc",
+            limit=100,
+        )
+        assert any(item["recipe"]["slug"] == slug for item in unfiltered["items"])
+    finally:
+        with contextlib.suppress(ToolError):
+            recipe_crud.delete_recipe(mealie_client, slug_or_id=slug)
+        with contextlib.suppress(ToolError):
+            recipes_foods.delete_food(mealie_client, item_id=food["id"])
+
+
+@pytest.mark.live
 def test_list_recipes_filters_by_households(
     mealie_client: AuthenticatedClient, created_recipe: dict[str, str], sentinel_name: str
 ) -> None:
