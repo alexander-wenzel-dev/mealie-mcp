@@ -71,8 +71,8 @@ def sync_detailed(
 ) -> Response[Any | HTTPValidationError]:
     """Create Recipe With Ai Stream
 
-     Create a recipe from any combination of content (HTML, JSON, or text), images, and a URL,
-    using AI, streaming progress via SSE
+     Create a recipe from any combination of content (HTML, JSON, or text), images, a URL, and
+    uploaded documents, using AI, streaming progress via SSE
 
     Args:
         accept_language (None | str | Unset):
@@ -106,8 +106,8 @@ def sync(
 ) -> Any | HTTPValidationError | None:
     """Create Recipe With Ai Stream
 
-     Create a recipe from any combination of content (HTML, JSON, or text), images, and a URL,
-    using AI, streaming progress via SSE
+     Create a recipe from any combination of content (HTML, JSON, or text), images, a URL, and
+    uploaded documents, using AI, streaming progress via SSE
 
     Args:
         accept_language (None | str | Unset):
@@ -136,8 +136,8 @@ async def asyncio_detailed(
 ) -> Response[Any | HTTPValidationError]:
     """Create Recipe With Ai Stream
 
-     Create a recipe from any combination of content (HTML, JSON, or text), images, and a URL,
-    using AI, streaming progress via SSE
+     Create a recipe from any combination of content (HTML, JSON, or text), images, a URL, and
+    uploaded documents, using AI, streaming progress via SSE
 
     Args:
         accept_language (None | str | Unset):
@@ -169,8 +169,8 @@ async def asyncio(
 ) -> Any | HTTPValidationError | None:
     """Create Recipe With Ai Stream
 
-     Create a recipe from any combination of content (HTML, JSON, or text), images, and a URL,
-    using AI, streaming progress via SSE
+     Create a recipe from any combination of content (HTML, JSON, or text), images, a URL, and
+    uploaded documents, using AI, streaming progress via SSE
 
     Args:
         accept_language (None | str | Unset):

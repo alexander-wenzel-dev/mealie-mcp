@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from io import BytesIO
 from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from .. import types
-from ..types import UNSET, Unset
+from ..types import UNSET, File, FileTypes, Unset
 
 T = TypeVar("T", bound="BodyDebugOpenaiApiAdminDebugOpenaiProviderIdPost")
 
@@ -16,16 +17,19 @@ T = TypeVar("T", bound="BodyDebugOpenaiApiAdminDebugOpenaiProviderIdPost")
 class BodyDebugOpenaiApiAdminDebugOpenaiProviderIdPost:
     """
     Attributes:
-        image (None | str | Unset):
+        image (File | None | Unset):
     """
 
-    image: str | Unset | None = UNSET
+    image: File | Unset | None = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        image: str | Unset | None
+        image: FileTypes | Unset | None
         if isinstance(self.image, Unset):
             image = UNSET
+        elif isinstance(self.image, File):
+            image = self.image.to_tuple()
+
         else:
             image = self.image
 
@@ -41,8 +45,8 @@ class BodyDebugOpenaiApiAdminDebugOpenaiProviderIdPost:
         files: types.RequestFiles = []
 
         if not isinstance(self.image, Unset):
-            if isinstance(self.image, str):
-                files.append(("image", (None, str(self.image).encode(), "text/plain")))
+            if isinstance(self.image, File):
+                files.append(("image", self.image.to_tuple()))
             else:
                 files.append(("image", (None, str(self.image).encode(), "text/plain")))
 
@@ -55,12 +59,20 @@ class BodyDebugOpenaiApiAdminDebugOpenaiProviderIdPost:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
 
-        def _parse_image(data: object) -> str | Unset | None:
+        def _parse_image(data: object) -> File | Unset | None:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(None | str | Unset, data)
+            try:
+                if not isinstance(data, bytes):
+                    raise TypeError()
+                image_type_0 = File(payload=BytesIO(data))
+
+                return image_type_0
+            except TypeError, ValueError, AttributeError, KeyError:
+                pass
+            return cast(File | None | Unset, data)
 
         image = _parse_image(d.pop("image", UNSET))
 

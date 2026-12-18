@@ -71,8 +71,9 @@ def sync_detailed(
 ) -> Response[HTTPValidationError | str]:
     """Create Recipe With Ai
 
-     Create a recipe from any combination of content (HTML, JSON, or text), images, and a URL,
-    using AI. Optionally specify a language for it to translate the recipe to.
+     Create a recipe from any combination of content (HTML, JSON, or text), images, a URL, and
+    uploaded documents (PDF, Word, ODT, Markdown, plain text, RTF, or HTML), using AI.
+    Optionally specify a language for it to translate the recipe to.
 
     Args:
         accept_language (None | str | Unset):
@@ -106,8 +107,9 @@ def sync(
 ) -> HTTPValidationError | str | None:
     """Create Recipe With Ai
 
-     Create a recipe from any combination of content (HTML, JSON, or text), images, and a URL,
-    using AI. Optionally specify a language for it to translate the recipe to.
+     Create a recipe from any combination of content (HTML, JSON, or text), images, a URL, and
+    uploaded documents (PDF, Word, ODT, Markdown, plain text, RTF, or HTML), using AI.
+    Optionally specify a language for it to translate the recipe to.
 
     Args:
         accept_language (None | str | Unset):
@@ -136,8 +138,9 @@ async def asyncio_detailed(
 ) -> Response[HTTPValidationError | str]:
     """Create Recipe With Ai
 
-     Create a recipe from any combination of content (HTML, JSON, or text), images, and a URL,
-    using AI. Optionally specify a language for it to translate the recipe to.
+     Create a recipe from any combination of content (HTML, JSON, or text), images, a URL, and
+    uploaded documents (PDF, Word, ODT, Markdown, plain text, RTF, or HTML), using AI.
+    Optionally specify a language for it to translate the recipe to.
 
     Args:
         accept_language (None | str | Unset):
@@ -169,8 +172,9 @@ async def asyncio(
 ) -> HTTPValidationError | str | None:
     """Create Recipe With Ai
 
-     Create a recipe from any combination of content (HTML, JSON, or text), images, and a URL,
-    using AI. Optionally specify a language for it to translate the recipe to.
+     Create a recipe from any combination of content (HTML, JSON, or text), images, a URL, and
+    uploaded documents (PDF, Word, ODT, Markdown, plain text, RTF, or HTML), using AI.
+    Optionally specify a language for it to translate the recipe to.
 
     Args:
         accept_language (None | str | Unset):
