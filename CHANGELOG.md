@@ -18,6 +18,7 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Security
 
+- The FastMCP floor is 4.2.10, above the releases with known vulnerabilities.
 - The lock file pins filelock to 4.3.3, a release without known
   vulnerabilities. It is a dev-only dependency.
 
