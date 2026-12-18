@@ -1103,7 +1103,7 @@ wheels = [
 
 [[package]]
 name = "mealie-mcp"
-version = "0.6.0"
+version = "0.7.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastmcp" },
